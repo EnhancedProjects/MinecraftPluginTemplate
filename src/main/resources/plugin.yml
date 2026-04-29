@@ -1,0 +1,11 @@
+name: MinecraftPluginTemplate
+version: ${version}
+main: com.enhancedprojects.template.PluginTemplate
+api-version: '1.21'
+authors: [ KPG-TB ]
+website: kpgtb.eu
+libraries:
+  - com.j256.ormlite:ormlite-jdbc:6.1
+  - org.postgresql:postgresql:42.7.5
+  - com.zaxxer:HikariCP:4.0.3
+  - com.ezylang:EvalEx:3.5.0

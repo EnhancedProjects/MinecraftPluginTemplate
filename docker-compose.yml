@@ -1,0 +1,28 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:stable-java21
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+      - "5005:5005"
+    environment:
+      TYPE: "PAPER"
+      VERSION: "1.21.8"
+      EULA: "TRUE"
+      JVM_OPTS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+      TZ: "Europe/Warsaw"
+    volumes:
+      - './minecraft-server:/data'
+  mariadb:
+    image: mariadb
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: "SUPER_PASSWD"
+      MARIADB_USER: minecraft
+      MARIADB_PASSWORD: minecraft
+      MARIADB_DATABASE: minecraft
+      TZ: "Europe/Warsaw"
+    volumes:
+      - './minecraft-server/mariadb:/var/lib/mysql:Z'
