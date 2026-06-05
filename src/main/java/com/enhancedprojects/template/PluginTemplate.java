@@ -22,7 +22,7 @@ public final class PluginTemplate extends EnhancedPlugin {
 		this.enableMigrations(1, Map.of());
 
 		databaseController.registerEntities(ExampleEntity.class.getPackageName());
-		this.dependencyProvider.register(new ExampleDataService(this.dependencyProvider));
+		this.dependencyProvider.register(new ExampleDataService(this.dependencyProvider)).start();
 
 		this.enableCommands(locale.getCommand())
 			.registerCommands(ExampleCommand.class.getPackageName());
