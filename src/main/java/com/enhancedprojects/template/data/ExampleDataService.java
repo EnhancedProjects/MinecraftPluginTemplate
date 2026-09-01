@@ -8,17 +8,24 @@ import com.enhancedprojects.enhancedspigot.data.storage.IDataStorage;
 import com.enhancedprojects.enhancedspigot.data.storage.MemoryDataStorage;
 import com.enhancedprojects.enhancedspigot.data.util.PriorityMapUtil;
 import com.enhancedprojects.template.data.entity.base.ExampleEntity;
+import lombok.Getter;
 
 import java.util.UUID;
 
 public class ExampleDataService extends AbstractDataService<UUID, ExampleEntity> {
-	private final AsyncDataRepository<UUID, ExampleEntity> repository;
 
 	public ExampleDataService(IDependencyProvider dependencyProvider) {
 		super(dependencyProvider);
-		this.repository = (AsyncDataRepository<UUID, ExampleEntity>) super.repository;
 
 		this.autosave(5 * 60 * 20);
+	}
+
+	public AsyncDataRepository<UUID, ExampleEntity> getRepository() {
+		return (AsyncDataRepository<UUID, ExampleEntity>) this.repository;
+	}
+
+	public IDataStorage<UUID, ExampleEntity> getStorage() {
+		return this.storage;
 	}
 
 	@Override
@@ -33,7 +40,7 @@ public class ExampleDataService extends AbstractDataService<UUID, ExampleEntity>
 
 	@Override
 	public void start() {
-		this.repository.loadAsyncAll();
+		this.getRepository().loadAsyncAll();
 	}
 
 	@Override
